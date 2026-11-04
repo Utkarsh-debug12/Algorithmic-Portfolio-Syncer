@@ -26,6 +26,14 @@ npx algorithmic-portfolio-syncer
 ```
 > Or install globally: `npm install -g algorithmic-portfolio-syncer` (alias: `aps`)
 
+### CLI Commands:
+| Command | Description |
+|---|---|
+| `npx algorithmic-portfolio-syncer` | Start the local companion server on `127.0.0.1:4310` (default) |
+| `npx algorithmic-portfolio-syncer status` | Check if the companion server daemon is currently running |
+| `npx algorithmic-portfolio-syncer init` | Interactive setup wizard to configure GitHub PAT & repository |
+| `npx algorithmic-portfolio-syncer verify` | Verify GitHub token credentials and repository write permissions |
+
 ---
 
 ## ✨ Features
