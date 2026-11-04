@@ -1,13 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import dotenv from "dotenv";
 import { z } from "zod";
 
-// Look for .env in current working dir or project root
+// Look for .env in current working dir, project root, or ~/.aps/.env
 const candidateEnvPaths = [
   path.resolve(process.cwd(), ".env"),
   path.resolve(import.meta.dirname, "../../.env"),
   path.resolve(import.meta.dirname, "../.env"),
+  path.resolve(os.homedir(), ".aps/.env"),
 ];
 
 for (const envPath of candidateEnvPaths) {
