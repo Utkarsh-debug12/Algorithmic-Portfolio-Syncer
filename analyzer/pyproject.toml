@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analyzer"
+version = "0.1.0"
+description = "Complexity analysis worker for Algorithmic Portfolio Syncer"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic==0.40.0",
+    "pydantic==2.10.4",
+    "python-dotenv==1.0.1",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

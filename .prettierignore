@@ -1,0 +1,8 @@
+node_modules/
+server/data/
+analyzer/.venv/
+.venv/
+__pycache__/
+*.sqlite*
+package-lock.json
+*.md

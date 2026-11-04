@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algorithmic Portfolio Syncer - Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <h1>Algorithmic Portfolio Syncer</h1>
+        </div>
+        <p class="subtitle">Configure your connection to the local sync server</p>
+      </header>
+
+      <main class="card">
+        <form id="settings-form">
+          <div class="form-group">
+            <label for="server-url">Local Server URL</label>
+            <input
+              type="url"
+              id="server-url"
+              name="serverUrl"
+              placeholder="http://127.0.0.1:4310"
+              required
+            />
+            <span class="help-text">Must be a loopback URL (127.0.0.1 or localhost)</span>
+          </div>
+
+          <div class="form-group">
+            <label for="shared-secret">Shared Secret (X-APS-Secret)</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="shared-secret"
+                name="sharedSecret"
+                placeholder="Enter SERVER_SHARED_SECRET from .env"
+                required
+              />
+              <button
+                type="button"
+                id="toggle-secret"
+                class="icon-toggle"
+                aria-label="Toggle secret visibility"
+              >
+                👁
+              </button>
+            </div>
+            <span class="help-text"
+              >Matches <code>SERVER_SHARED_SECRET</code> in your local <code>.env</code> file</span
+            >
+          </div>
+
+          <div class="button-row">
+            <button type="submit" id="save-btn" class="btn btn-primary">Save Settings</button>
+            <button type="button" id="test-btn" class="btn btn-secondary">Test Connection</button>
+          </div>
+        </form>
+
+        <div id="test-results" class="test-results hidden">
+          <h3>Connection Status</h3>
+          <div class="results-grid">
+            <div class="result-row">
+              <span>Server Liveness:</span>
+              <span id="res-server" class="badge">Checking...</span>
+            </div>
+            <div class="result-row">
+              <span>Database:</span>
+              <span id="res-db" class="badge">Checking...</span>
+            </div>
+            <div class="result-row">
+              <span>GitHub PAT & Repo:</span>
+              <span id="res-github" class="badge">Checking...</span>
+            </div>
+            <div class="result-row">
+              <span>clang-format (C++):</span>
+              <span id="res-clang" class="badge">Checking...</span>
+            </div>
+            <div class="result-row">
+              <span>black (Python):</span>
+              <span id="res-black" class="badge">Checking...</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+      </main>
+
+      <footer class="footer">
+        <p>
+          🔒 <strong>Privacy note:</strong> All submissions are sent directly from your browser to
+          your local machine (127.0.0.1). No credentials or code are ever sent to third-party
+          tracking servers.
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

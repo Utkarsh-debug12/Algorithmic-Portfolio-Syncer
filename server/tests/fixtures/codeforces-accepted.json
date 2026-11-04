@@ -1,0 +1,26 @@
+{
+  "platform": "codeforces",
+  "platformSubmissionId": "987654321",
+  "problem": {
+    "id": "1352C",
+    "slug": "k-th-not-divisible-by-n",
+    "title": "K-th Not Divisible by n",
+    "difficulty": "1200",
+    "url": "https://codeforces.com/problemset/problem/1352/C",
+    "tags": ["math", "binary search"]
+  },
+  "language": "python",
+  "code": "import sys\n\ndef solve():\n    input = sys.stdin.read\n    data = input().split()\n    if not data:\n        return\n    t = int(data[0])\n    out = []\n    for i in range(t):\n        n = int(data[1 + 2 * i])\n        k = int(data[2 + 2 * i])\n        ans = k + (k - 1) // (n - 1)\n        out.append(str(ans))\n    print('\\n'.join(out))\n\nif __name__ == '__main__':\n    solve()",
+  "result": {
+    "status": "Accepted",
+    "runtimeMs": 156,
+    "memoryMb": 8.4,
+    "runtimePercentile": null,
+    "memoryPercentile": null
+  },
+  "submittedAt": "2026-11-04T10:18:00.000Z",
+  "client": {
+    "extensionVersion": "0.1.0",
+    "userAgent": "Chrome/120"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "algorithmic-portfolio-syncer",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm start --prefix server",
+    "dev": "npm run dev --prefix server",
+    "verify:github": "npm run verify:github --prefix server",
+    "migrate": "npm run migrate --prefix server",
+    "backfill": "npm run backfill --prefix server",
+    "test": "npm run test:server && npm run analyzer:test",
+    "test:server": "npm test --prefix server",
+    "analyzer:test": "analyzer/.venv/bin/python -m pytest analyzer/tests -q",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "eslint": "^9.15.0",
+    "globals": "^15.12.0",
+    "prettier": "^3.3.3"
+  }
+}

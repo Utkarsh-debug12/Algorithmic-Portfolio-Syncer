@@ -1,0 +1,25 @@
+{
+  "name": "algorithmic-portfolio-syncer-server",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "migrate": "node scripts/migrate.js",
+    "verify:github": "node scripts/verify-github.js",
+    "backfill": "node scripts/backfill.js",
+    "test": "NODE_ENV=test node --test --test-reporter=spec \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "@octokit/rest": "21.0.2",
+    "better-sqlite3": "11.7.0",
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "pino": "9.5.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "supertest": "7.0.0"
+  }
+}

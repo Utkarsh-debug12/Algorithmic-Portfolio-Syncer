@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Syncer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup-container">
+      <header class="header">
+        <div class="title-row">
+          <div class="logo">
+            <span class="logo-dot"></span>
+            <h1>Portfolio Syncer</h1>
+          </div>
+          <button id="options-btn" class="icon-btn" title="Open Settings" aria-label="Settings">
+            ⚙️
+          </button>
+        </div>
+
+        <div class="status-bar">
+          <div class="server-status">
+            <span id="status-indicator" class="indicator offline"></span>
+            <span id="status-text">Connecting...</span>
+          </div>
+          <div class="pause-control">
+            <button id="pause-btn" class="action-btn sm" disabled>Pause</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="section-header">
+          <h2>Recent Syncs</h2>
+          <button id="refresh-btn" class="text-btn sm">Refresh</button>
+        </div>
+
+        <div id="syncs-list" class="syncs-list">
+          <div class="loading">Loading sync history...</div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

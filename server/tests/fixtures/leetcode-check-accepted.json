@@ -1,0 +1,12 @@
+{
+  "state": "SUCCESS",
+  "status_msg": "Accepted",
+  "status_runtime": "3 ms",
+  "status_memory": "11.2 MB",
+  "runtime_percentile": 98.4,
+  "memory_percentile": 74.1,
+  "question_id": "1",
+  "submission_id": "1234567890",
+  "total_correct": 57,
+  "total_testcases": 57
+}

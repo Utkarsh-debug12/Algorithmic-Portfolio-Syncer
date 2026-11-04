@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Algorithmic Portfolio Syncer",
+  "version": "0.2.0",
+  "description": "Automatically sync accepted submissions from LeetCode and Codeforces to your GitHub portfolio repository.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "http://127.0.0.1:4310/*",
+    "http://localhost:4310/*",
+    "https://leetcode.com/*",
+    "https://*.leetcode.com/*",
+    "https://codeforces.com/*",
+    "https://*.codeforces.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*", "https://*.leetcode.com/*"],
+      "js": ["content/bridge.js", "content/leetcode.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://codeforces.com/*", "https://*.codeforces.com/*"],
+      "js": ["content/codeforces.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["injected/leetcode-interceptor.js", "shared/constants.js"],
+      "matches": ["https://leetcode.com/*", "https://*.leetcode.com/*"]
+    }
+  ],
+  "action": {
+    "default_title": "Algorithmic Portfolio Syncer",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "algorithmic-portfolio-syncer@aps.local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}

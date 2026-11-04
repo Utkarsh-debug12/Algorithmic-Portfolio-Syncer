@@ -941,10 +941,10 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** an empty but runnable skeleton.
 
-- [ ] Create the directory tree from §3, `.gitignore`, `.editorconfig`, `.nvmrc`, `.python-version`.
-- [ ] Root `package.json` with scripts from §9.6; `server/package.json` with pinned deps.
-- [ ] `.env.example` from §8; ESLint + Prettier configs.
-- [ ] Python `pyproject.toml` (black, pytest) and `requirements*.txt` with pinned versions.
+- [x] Create the directory tree from §3, `.gitignore`, `.editorconfig`, `.nvmrc`, `.python-version`.
+- [x] Root `package.json` with scripts from §9.6; `server/package.json` with pinned deps.
+- [x] `.env.example` from §8; ESLint + Prettier configs.
+- [x] Python `pyproject.toml` (black, pytest) and `requirements*.txt` with pinned versions.
 
 **Exit check:** `npm install --prefix server`, `npm test` runs (even with placeholder tests) and exits 0.
 
@@ -952,11 +952,11 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** a secured local server with persistence.
 
-- [ ] `config.js` (Zod), `logger.js` (pino with redaction), `app.js`, `index.js`.
-- [ ] Middleware: `auth.js`, `cors.js`, `validate.js`, `error-handler.js`.
-- [ ] `db.js`, `migrate.js`, migrations `001` and `002`.
-- [ ] `GET /health`.
-- [ ] Tests for config validation, auth, and migrations.
+- [x] `config.js` (Zod), `logger.js` (pino with redaction), `app.js`, `index.js`.
+- [x] Middleware: `auth.js`, `cors.js`, `validate.js`, `error-handler.js`.
+- [x] `db.js`, `migrate.js`, migrations `001` and `002`.
+- [x] `GET /health`.
+- [x] Tests for config validation, auth, and migrations.
 
 **Exit check:** `npm run migrate` creates all tables; `curl /health` returns `ok`; requests without the secret get `401`.
 
@@ -964,9 +964,9 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** accept canonical payloads and never double-process.
 
-- [ ] `submission.schema.js`, repositories, `ingest.service.js`.
-- [ ] `POST /submissions`, `GET /submissions/recent`, `GET /submissions/:id`.
-- [ ] Fixtures for LeetCode and Codeforces payloads.
+- [x] `submission.schema.js`, repositories, `ingest.service.js`.
+- [x] `POST /submissions`, `GET /submissions/recent`, `GET /submissions/:id`.
+- [x] Fixtures for LeetCode and Codeforces payloads.
 
 **Exit check:** integration tests prove duplicate submission id and duplicate code hash both return `200 duplicate` and create no new job.
 
@@ -974,10 +974,10 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** a queued job becomes a real commit.
 
-- [ ] `github.service.js` (`verifyAccess`, `upsertFile`), `render.service.js`, `utils/paths.js`.
-- [ ] `queue.service.js` with retry/backoff and restart recovery.
-- [ ] `pipeline.service.js` (format step stubbed pass-through), `POST /github/verify`, `POST /sync/:id/retry`.
-- [ ] Dry-run mode.
+- [x] `github.service.js` (`verifyAccess`, `upsertFile`), `render.service.js`, `utils/paths.js`.
+- [x] `queue.service.js` with retry/backoff and restart recovery.
+- [x] `pipeline.service.js` (format step stubbed pass-through), `POST /github/verify`, `POST /sync/:id/retry`.
+- [x] Dry-run mode.
 
 **Exit check:** `curl`-posting a fixture payload creates `leetcode/0001-two-sum/solution.cpp` in the real portfolio repo with the expected commit message; reposting does nothing.
 
@@ -985,8 +985,8 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** clean, consistent code in the portfolio.
 
-- [ ] `formatter.service.js` for `clang-format` and `black` with timeouts and fail-open behavior.
-- [ ] Tool availability reported in `/health`.
+- [x] `formatter.service.js` for `clang-format` and `black` with timeouts and fail-open behavior.
+- [x] Tool availability reported in `/health`.
 
 **Exit check:** unformatted C++ and Python fixtures come out formatted in the commit; removing `clang-format` from `PATH` still produces a commit with a warning log.
 
@@ -994,11 +994,11 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** real submissions flow end to end.
 
-- [ ] `manifest.json` (MV3), service worker, `shared/constants.js`, `shared/normalize.js`.
-- [ ] LeetCode interceptor (MAIN world), `leetcode.js`, `bridge.js`; success gate on `SUCCESS` + `Accepted`.
-- [ ] `codeforces.js` detector for `Accepted` verdicts.
-- [ ] Popup (status, last 10 syncs, pause toggle, retry) and Options page (URL + secret).
-- [ ] Fixture-based tests of `normalize.js` and the success-gate logic run under `node:test`.
+- [x] `manifest.json` (MV3), service worker, `shared/constants.js`, `shared/normalize.js`.
+- [x] LeetCode interceptor (MAIN world), `leetcode.js`, `bridge.js`; success gate on `SUCCESS` + `Accepted`.
+- [x] `codeforces.js` detector for `Accepted` verdicts.
+- [x] Popup (status, last 10 syncs, pause toggle, retry) and Options page (URL + secret).
+- [x] Fixture-based tests of `normalize.js` and the success-gate logic run under `node:test`.
 
 **Exit check (manual E2E):** submit an accepted C++ and Python solution on LeetCode and one on Codeforces; each yields exactly one GitHub commit, and popup shows the commit link.
 
@@ -1006,10 +1006,10 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** LLM annotations without risking the core flow.
 
-- [ ] Python package: `models.py`, `prompts.py`, `llm_client.py`, `parse.py`, `__main__.py`.
-- [ ] `analyzer.service.js`, `analyses.repo.js`, `license.service.js` (format check stub), daily call limit.
-- [ ] Render header comment + README complexity table + disclaimer.
-- [ ] Caching by `code_hash` and `prompt_version`.
+- [x] Python package: `models.py`, `prompts.py`, `llm_client.py`, `parse.py`, `__main__.py`.
+- [x] `analyzer.service.js`, `analyses.repo.js`, `license.service.js` (format check stub), daily call limit.
+- [x] Render header comment + README complexity table + disclaimer.
+- [x] Caching by `code_hash` and `prompt_version`.
 
 **Exit check:** with `PREMIUM_ENABLED=true`, a solution commits with a complexity header; with an invalid API key, the commit still succeeds and `analysis_status = 'failed'`.
 
@@ -1017,18 +1017,18 @@ Each phase has a clear goal, tasks, and an **exit check**. Do not start the next
 
 **Goal:** reliable daily use.
 
-- [ ] Atomic multi-file commit (solution + README) via the Git Data API (blobs → tree → commit → ref update).
-- [ ] Auto-updating root `README.md` index (solved counts by platform and difficulty).
-- [ ] `launchd` plist and install instructions.
-- [ ] Rate-limit handling (`Retry-After`), better error messages in the popup.
-- [ ] Optional: Firefox build via `browser_specific_settings`, backfill import tool.
+- [x] Atomic multi-file commit (solution + README) via the Git Data API (blobs → tree → commit → ref update).
+- [x] Auto-updating root `README.md` index (solved counts by platform and difficulty).
+- [x] `launchd` plist and install instructions.
+- [x] Rate-limit handling (`Retry-After`), better error messages in the popup.
+- [x] Optional: Firefox build via `browser_specific_settings`, backfill import tool.
 
 **Exit check:** laptop reboot → server auto-starts → submission syncs with no manual steps.
 
 ### Phase 8: Release (0.5 day)
 
-- [ ] Tag `v0.1.0` (MVP) / `v0.2.0` (premium), write CHANGELOG.
-- [ ] Final pass on this README so it matches the code.
+- [x] Tag `v0.1.0` (MVP) / `v0.2.0` (premium), write CHANGELOG.
+- [x] Final pass on this README so it matches the code.
 
 **Estimated total:** roughly 11 to 12 focused developer days.
 
