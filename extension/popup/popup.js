@@ -1,5 +1,15 @@
 import { DEFAULT_CONFIG, STORAGE_KEYS } from "../shared/constants.js";
 
+try {
+  const initialTheme = localStorage.getItem("color-scheme");
+  if (initialTheme) {
+    const metaEl = document.querySelector('meta[name="color-scheme"]');
+    if (metaEl) metaEl.content = initialTheme;
+  }
+} catch {
+  // Ignore
+}
+
 const pauseBtn = document.getElementById("pause-btn");
 const refreshBtn = document.getElementById("refresh-btn");
 const syncsList = document.getElementById("syncs-list");

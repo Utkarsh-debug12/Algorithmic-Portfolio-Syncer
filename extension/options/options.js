@@ -1,5 +1,15 @@
 import { DEFAULT_CONFIG, STORAGE_KEYS } from "../shared/constants.js";
 
+try {
+  const initialTheme = localStorage.getItem("color-scheme");
+  if (initialTheme) {
+    const metaEl = document.querySelector('meta[name="color-scheme"]');
+    if (metaEl) metaEl.content = initialTheme;
+  }
+} catch {
+  // Ignore
+}
+
 const form = document.getElementById("settings-form");
 const serverUrlInput = document.getElementById("server-url");
 const sharedSecretInput = document.getElementById("shared-secret");
