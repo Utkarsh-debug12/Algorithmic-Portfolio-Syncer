@@ -1,6 +1,6 @@
 {
   "name": "algorithmic-portfolio-syncer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local companion server for Algorithmic Portfolio Syncer Chrome extension - automatically format and sync LeetCode and Codeforces solutions to GitHub with AI complexity analysis",
   "license": "MIT",
   "author": "Utkarsh Kumar",

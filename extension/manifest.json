@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Algorithmic Portfolio Syncer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Automatically sync accepted submissions from LeetCode and Codeforces to your GitHub portfolio repository.",
   "icons": {
     "16": "icons/icon-16.png",
