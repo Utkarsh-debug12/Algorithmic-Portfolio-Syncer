@@ -50,6 +50,12 @@ body {
   margin-bottom: 6px;
 }
 
+.logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
 .logo-dot {
   width: 14px;
   height: 14px;

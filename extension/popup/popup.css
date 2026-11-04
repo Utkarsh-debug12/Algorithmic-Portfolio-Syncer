@@ -55,6 +55,12 @@ body {
   gap: 8px;
 }
 
+.logo-img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
 .logo-dot {
   width: 10px;
   height: 10px;
