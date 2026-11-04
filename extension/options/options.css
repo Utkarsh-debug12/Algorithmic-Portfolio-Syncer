@@ -1,36 +1,40 @@
 :root {
-  --bg-body: #0b1120;
-  --bg-card: #1e293b;
-  --bg-input: #0f172a;
-  --border: #334155;
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --info: #3b82f6;
-  --font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-arcade: ui-monospace, "SF Mono", "Courier New", Courier, monospace;
+  --bg-grid: #f8f8fa;
+  --grid-line: #e2e4e9;
+  --black: #000000;
+  --card-bg: #ffffff;
+  --card-yellow: #fffde7;
+  --card-blue: #dbeafe;
+  --btn-green: #00b050;
+  --btn-green-hover: #00c853;
+  --btn-yellow: #fcd34d;
+  --btn-yellow-hover: #fde047;
+  --btn-red: #e60023;
+  --btn-red-hover: #ff1a3c;
+  --accent-orange: #ff9f1c;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: var(--font-arcade);
 }
 
 body {
-  background-color: var(--bg-body);
-  color: var(--text-primary);
-  font-family: var(--font-family);
-  font-size: 14px;
-  line-height: 1.5;
+  background-color: var(--bg-grid);
+  background-image:
+    linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  color: var(--black);
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px 16px;
+  padding: 32px 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -38,49 +42,63 @@ body {
   max-width: 520px;
 }
 
+/* ──────────────── Header ──────────────── */
 .header {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   text-align: center;
 }
 
-.logo {
+.brand-badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: 8px;
+  background: var(--card-bg);
+  border: 2.5px solid var(--black);
+  box-shadow: 3px 3px 0px var(--black);
+  border-radius: 8px;
+  padding: 5px 12px;
+  margin-bottom: 12px;
 }
 
-.logo-img {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
 }
 
-.logo-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
+.brand-text {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--black);
 }
 
-h1 {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-primary);
+.brand-accent {
+  color: var(--btn-green);
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  margin-bottom: 4px;
 }
 
 .subtitle {
-  color: var(--text-muted);
-  font-size: 13px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-.card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+/* ──────────────── Main Arcade Card ──────────────── */
+.arcade-card {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--black);
+  border-radius: 12px;
   padding: 24px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  box-shadow: 4px 4px 0px var(--black);
 }
 
 .form-group {
@@ -89,28 +107,34 @@ h1 {
 
 label {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
   margin-bottom: 6px;
-  color: var(--text-primary);
+  color: var(--black);
 }
 
 input[type="url"],
 input[type="password"],
 input[type="text"] {
   width: 100%;
-  background-color: var(--bg-input);
-  border: 1px solid var(--border);
+  background-color: #ffffff;
+  border: 2px solid var(--black);
+  box-shadow: 2px 2px 0px var(--black);
   border-radius: 6px;
   padding: 10px 12px;
-  color: var(--text-primary);
-  font-size: 13px;
-  transition: border-color 0.15s;
+  color: var(--black);
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    border-color 0.1s,
+    box-shadow 0.1s;
 }
 
 input:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--btn-green);
+  box-shadow: 3px 3px 0px var(--black);
 }
 
 .password-wrapper {
@@ -120,7 +144,7 @@ input:focus {
 }
 
 .password-wrapper input {
-  padding-right: 40px;
+  padding-right: 42px;
 }
 
 .icon-toggle {
@@ -129,9 +153,9 @@ input:focus {
   background: transparent;
   border: none;
   cursor: pointer;
-  font-size: 14px;
-  opacity: 0.6;
-  transition: opacity 0.15s;
+  font-size: 16px;
+  opacity: 0.7;
+  transition: opacity 0.1s;
 }
 
 .icon-toggle:hover {
@@ -140,133 +164,170 @@ input:focus {
 
 .help-text {
   display: block;
-  margin-top: 5px;
-  font-size: 12px;
-  color: var(--text-muted);
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.02em;
 }
 
 code {
-  background-color: var(--bg-input);
-  padding: 2px 5px;
-  border-radius: 3px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12px;
+  background-color: #f1f5f9;
+  border: 1px solid var(--black);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
 }
 
+/* ──────────────── Buttons ──────────────── */
 .button-row {
   display: flex;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
-.btn {
+.arcade-btn {
   flex: 1;
-  padding: 10px 16px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  border: none;
+  padding: 11px 16px;
+  border: 2.5px solid var(--black);
+  box-shadow: 3.5px 3.5px 0px var(--black);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   cursor: pointer;
   transition:
-    opacity 0.15s,
-    background-color 0.15s;
+    transform 0.08s,
+    box-shadow 0.08s;
+  text-align: center;
 }
 
-.btn-primary {
-  background-color: var(--accent);
-  color: #fff;
+.arcade-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1.5px 1.5px 0px var(--black);
 }
 
-.btn-primary:hover {
-  background-color: var(--accent-hover);
+.btn-green {
+  background-color: var(--btn-green);
+  color: #ffffff;
 }
 
-.btn-secondary {
-  background-color: var(--border);
-  color: var(--text-primary);
+.btn-green:hover {
+  background-color: var(--btn-green-hover);
 }
 
-.btn-secondary:hover {
-  background-color: #475569;
+.btn-yellow {
+  background-color: var(--btn-yellow);
+  color: var(--black);
 }
 
+.btn-yellow:hover {
+  background-color: var(--btn-yellow-hover);
+}
+
+/* ──────────────── Connection Diagnostics (Sky Blue Card) ──────────────── */
 .test-results {
   margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
+  background: var(--card-blue);
+  border: 2.5px solid var(--black);
+  box-shadow: 3px 3px 0px var(--black);
+  border-radius: 9px;
+  padding: 14px;
 }
 
-.test-results h3 {
-  font-size: 13px;
-  font-weight: 600;
-  text-transform: uppercase;
+.results-header {
+  margin-bottom: 10px;
+}
+
+.results-title {
+  font-size: 11px;
+  font-weight: 900;
   letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-bottom: 12px;
+  color: var(--black);
 }
 
 .results-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .result-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.row-label {
+  color: #1e293b;
 }
 
 .badge {
-  font-size: 11px;
-  padding: 2px 8px;
+  font-size: 10px;
+  padding: 2px 7px;
   border-radius: 4px;
-  font-weight: 600;
+  font-weight: 900;
+  border: 1.5px solid var(--black);
+  box-shadow: 1px 1px 0px var(--black);
+  background: #ffffff;
+  color: var(--black);
 }
 
 .badge.success {
-  background: rgba(16, 185, 129, 0.2);
-  color: var(--accent);
+  background: var(--btn-green);
+  color: #ffffff;
 }
 
 .badge.danger {
-  background: rgba(239, 68, 68, 0.2);
-  color: var(--danger);
+  background: var(--btn-red);
+  color: #ffffff;
 }
 
 .badge.warning {
-  background: rgba(245, 158, 11, 0.2);
-  color: var(--warning);
+  background: #f59e0b;
+  color: var(--black);
 }
 
+/* ──────────────── Toast ──────────────── */
 .toast {
   margin-top: 16px;
   padding: 10px 14px;
-  border-radius: 6px;
-  font-size: 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
   text-align: center;
+  border: 2px solid var(--black);
+  box-shadow: 2px 2px 0px var(--black);
 }
 
 .toast.success {
-  background: rgba(16, 185, 129, 0.2);
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  background: #d1fae5;
+  color: #065f46;
 }
 
 .toast.error {
-  background: rgba(239, 68, 68, 0.2);
-  color: var(--danger);
-  border: 1px solid var(--danger);
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .hidden {
   display: none !important;
 }
 
-.footer {
-  margin-top: 20px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 12px;
+/* ──────────────── Footer Memo ──────────────── */
+.footer-memo {
+  margin-top: 18px;
+  background: var(--card-yellow);
+  border: 2px solid var(--black);
+  box-shadow: 2.5px 2.5px 0px var(--black);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.4;
 }
