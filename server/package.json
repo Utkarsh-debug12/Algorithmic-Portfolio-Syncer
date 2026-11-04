@@ -5,6 +5,15 @@
   "license": "MIT",
   "author": "Utkarsh Kumar",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Utkarsh-debug12/Algorithmic-Portfolio-Syncer.git",
+    "directory": "server"
+  },
+  "homepage": "https://github.com/Utkarsh-debug12/Algorithmic-Portfolio-Syncer#readme",
+  "bugs": {
+    "url": "https://github.com/Utkarsh-debug12/Algorithmic-Portfolio-Syncer/issues"
+  },
   "bin": {
     "algorithmic-portfolio-syncer": "./bin/cli.js",
     "aps": "./bin/cli.js"

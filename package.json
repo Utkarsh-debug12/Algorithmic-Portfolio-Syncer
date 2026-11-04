@@ -3,6 +3,11 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Utkarsh-debug12/Algorithmic-Portfolio-Syncer.git"
+  },
+  "homepage": "https://github.com/Utkarsh-debug12/Algorithmic-Portfolio-Syncer#readme",
   "scripts": {
     "start": "npm start --prefix server",
     "dev": "npm run dev --prefix server",

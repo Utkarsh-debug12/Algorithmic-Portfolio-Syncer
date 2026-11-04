@@ -1,5 +1,15 @@
 # Algorithmic Portfolio Syncer
 
+[![npm version](https://img.shields.io/npm/v/algorithmic-portfolio-syncer.svg?color=cb3837)](https://www.npmjs.com/package/algorithmic-portfolio-syncer)
+[![npm downloads](https://img.shields.io/npm/dm/algorithmic-portfolio-syncer.svg?color=blue)](https://www.npmjs.com/package/algorithmic-portfolio-syncer)
+[![GitHub Release](https://img.shields.io/github/v/release/Utkarsh-debug12/Algorithmic-Portfolio-Syncer?color=success)](https://github.com/Utkarsh-debug12/Algorithmic-Portfolio-Syncer/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+> **Quickstart Companion Server:**
+> ```bash
+> npx algorithmic-portfolio-syncer
+> ```
+
 > **TL;DR:** A Manifest V3 browser extension plus a local Node.js/Express background service that detects *Accepted* C++ and Python submissions on LeetCode and Codeforces, formats the code, optionally annotates it with LLM-derived time/space complexity, and pushes a clean, de-duplicated commit to your designated GitHub repository.
 
 This document is the **single source of truth** for the project. Human developers and AI coding assistants must follow it exactly. If code and this document disagree, fix one of them in the same pull request.
