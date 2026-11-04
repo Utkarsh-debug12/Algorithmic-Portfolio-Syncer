@@ -8,39 +8,84 @@
   </head>
   <body>
     <div class="popup-container">
-      <header class="header">
-        <div class="title-row">
-          <div class="logo">
-            <img src="../icons/icon-32.png" alt="Logo" class="logo-img" />
-            <h1>Portfolio Syncer</h1>
-          </div>
-          <button id="options-btn" class="icon-btn" title="Open Settings" aria-label="Settings">
+      <!-- Top Brand Nav -->
+      <header class="top-nav">
+        <div class="brand-badge">
+          <img src="../icons/icon-32.png" alt="Logo" class="brand-icon" />
+          <span class="brand-text">SYNC<span class="brand-accent">NOW*</span></span>
+        </div>
+        <div class="top-actions">
+          <button id="refresh-btn" class="arcade-btn-sm" title="Refresh Syncs" aria-label="Refresh">
+            🔄
+          </button>
+          <button
+            id="options-btn"
+            class="arcade-btn-sm"
+            title="Open Settings"
+            aria-label="Settings"
+          >
             ⚙️
           </button>
         </div>
-
-        <div class="status-bar">
-          <div class="server-status">
-            <span id="status-indicator" class="indicator offline"></span>
-            <span id="status-text">Connecting...</span>
-          </div>
-          <div class="pause-control">
-            <button id="pause-btn" class="action-btn sm" disabled>Pause</button>
-          </div>
-        </div>
       </header>
 
+      <!-- Hero Prompt Box (Matches reference cream card with red bell) -->
+      <section class="hero-card">
+        <div class="hero-bell" id="hero-bell">🔔</div>
+        <p id="hero-message" class="hero-text">
+          AUTOMATIC SYNC IS READY. SOLVE ON LEETCODE OR CODEFORCES TO COMMIT YOUR SOLUTIONS.
+        </p>
+      </section>
+
+      <!-- Two Chunky Arcade Action Buttons (Matches reference green & red buttons) -->
+      <div class="action-group">
+        <button id="pause-btn" class="arcade-btn btn-green" disabled>PAUSE SYNC QUEUE</button>
+        <button id="settings-action-btn" class="arcade-btn btn-red">CONFIGURE SETTINGS</button>
+      </div>
+
+      <!-- Stats Box (Matches reference sky-blue "YOUR STATS" card) -->
+      <section class="stats-card">
+        <div class="stats-avatar-frame">
+          <img src="../icons/icon-48.png" alt="Icon" class="stats-avatar-img" />
+        </div>
+        <div class="stats-details">
+          <div class="stats-title">YOUR STATS</div>
+          <div class="stats-line">
+            <span class="stats-label">SERVER:</span>
+            <span id="stat-server" class="stats-value val-offline">CHECKING...</span>
+          </div>
+          <div class="stats-line">
+            <span class="stats-label">SYNCED:</span>
+            <span id="stat-synced" class="stats-value">0 PROBLEMS</span>
+          </div>
+          <div class="stats-line">
+            <span class="stats-label">QUEUE:</span>
+            <span id="stat-queue" class="stats-value">RUNNING</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Syncs Section -->
       <main class="main-content">
-        <div class="section-header">
-          <h2>Recent Syncs</h2>
-          <button id="refresh-btn" class="text-btn sm">Refresh</button>
+        <div class="syncs-header">
+          <span class="syncs-title">RECENT COMMITS</span>
+          <span id="sync-count" class="count-badge">0</span>
         </div>
 
         <div id="syncs-list" class="syncs-list">
-          <div class="loading">Loading sync history...</div>
+          <div class="empty-state">Loading sync history...</div>
         </div>
       </main>
+
+      <!-- Retro Bottom Footer Bar -->
+      <footer class="footer-bar">
+        <span>TOTAL CHECKERS: 127.0.0.1:4310</span>
+      </footer>
     </div>
+
+    <!-- Hidden elements for backward compatibility with JS selectors -->
+    <span id="status-indicator" style="display: none"></span>
+    <span id="status-text" style="display: none"></span>
 
     <script type="module" src="popup.js"></script>
   </body>
