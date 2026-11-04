@@ -235,12 +235,19 @@ async function loadData() {
     STORAGE_KEYS.SERVER_URL,
     STORAGE_KEYS.SHARED_SECRET,
     STORAGE_KEYS.LAST_SYNCS,
+    STORAGE_KEYS.SYNC_MODE,
+    STORAGE_KEYS.GITHUB_TOKEN,
+    STORAGE_KEYS.GITHUB_REPO,
   ]);
 
   currentServerUrl = stored[STORAGE_KEYS.SERVER_URL] || DEFAULT_CONFIG.SERVER_URL;
   currentSecret = stored[STORAGE_KEYS.SHARED_SECRET] || DEFAULT_CONFIG.SHARED_SECRET;
 
-  // 1. Health check
+  const hasDirectConfig = Boolean(
+    stored[STORAGE_KEYS.GITHUB_TOKEN] && stored[STORAGE_KEYS.GITHUB_REPO]
+  );
+
+  // 1. Health check local companion
   let isOnline = false;
   try {
     const healthRes = await fetch(`${currentServerUrl}/api/v1/health`);
@@ -257,7 +264,7 @@ async function loadData() {
   if (isOnline) {
     if (pauseBtn) pauseBtn.disabled = false;
     if (statServer) {
-      statServer.textContent = "ONLINE";
+      statServer.textContent = "COMPANION ONLINE";
       statServer.className = "stats-value val-online";
     }
     if (heroBell) heroBell.textContent = "🔔";
@@ -296,10 +303,28 @@ async function loadData() {
     } catch {
       // Fall through to stored cache
     }
+  } else if (hasDirectConfig) {
+    if (pauseBtn) pauseBtn.disabled = false;
+    if (statServer) {
+      statServer.textContent = "DIRECT GITHUB";
+      statServer.className = "stats-value val-online";
+    }
+    if (statQueue) {
+      statQueue.textContent = isPaused ? "PAUSED" : "ACTIVE";
+      statQueue.className = isPaused ? "stats-value val-paused" : "stats-value val-online";
+    }
+    if (heroMessage) {
+      heroMessage.textContent = isPaused
+        ? "DIRECT SYNC IS PAUSED. CLICK RESUME BELOW TO SYNC SOLUTIONS."
+        : "DIRECT GITHUB SYNC ACTIVE. SOLUTIONS COMMIT TO GITHUB ON ACCEPTED VERDICTS.";
+    }
+    if (heroBell) heroBell.textContent = "🌐";
+    if (statusIndicator) statusIndicator.className = "indicator online";
+    if (statusText) statusText.textContent = "Direct GitHub";
   } else {
     if (pauseBtn) pauseBtn.disabled = true;
     if (statServer) {
-      statServer.textContent = "OFFLINE";
+      statServer.textContent = "SETUP REQUIRED";
       statServer.className = "stats-value val-offline";
     }
     if (statQueue) {
@@ -308,11 +333,11 @@ async function loadData() {
     }
     if (heroMessage) {
       heroMessage.textContent =
-        "SYNC SERVER OFFLINE. START LOCAL SERVER (NPM RUN DEV) TO PUSH COMMITS.";
+        "SETUP REQUIRED: CONFIGURE GITHUB TOKEN IN SETTINGS OR START LOCAL COMPANION.";
     }
     if (heroBell) heroBell.textContent = "⚠️";
     if (statusIndicator) statusIndicator.className = "indicator offline";
-    if (statusText) statusText.textContent = "Server Offline";
+    if (statusText) statusText.textContent = "Setup Required";
   }
 
   // Fallback to local storage history
@@ -326,7 +351,7 @@ async function loadData() {
   if (localSyncs.length === 0) {
     if (syncsList) {
       syncsList.innerHTML =
-        '<div class="empty-state">NO SUBMISSIONS RECORDED.<br>CHECK THAT YOUR LOCAL SYNC SERVER IS RUNNING.</div>';
+        '<div class="empty-state">NO SUBMISSIONS RECORDED.<br>SUBMIT AN ACCEPTED SOLUTION TO BEGIN!</div>';
     }
   } else {
     for (const item of localSyncs) {

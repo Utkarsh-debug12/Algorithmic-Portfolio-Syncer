@@ -1,4 +1,5 @@
 import { DEFAULT_CONFIG, STORAGE_KEYS } from "../shared/constants.js";
+import { verifyDirectGithubAccess } from "../shared/github.js";
 
 try {
   const initialTheme = localStorage.getItem("color-scheme");
@@ -11,6 +12,17 @@ try {
 }
 
 const form = document.getElementById("settings-form");
+const syncModeSelect = document.getElementById("sync-mode");
+
+const githubTokenInput = document.getElementById("github-token");
+const toggleTokenBtn = document.getElementById("toggle-token");
+const githubOwnerInput = document.getElementById("github-owner");
+const githubRepoInput = document.getElementById("github-repo");
+const githubBranchInput = document.getElementById("github-branch");
+const updateExistingCheckbox = document.getElementById("update-existing");
+const testGithubBtn = document.getElementById("test-github-btn");
+const githubTestBadge = document.getElementById("github-test-badge");
+
 const serverUrlInput = document.getElementById("server-url");
 const sharedSecretInput = document.getElementById("shared-secret");
 const toggleSecretBtn = document.getElementById("toggle-secret");
@@ -68,11 +80,17 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () 
 });
 
 let isSecretVisible = false;
-
-toggleSecretBtn.addEventListener("click", () => {
+toggleSecretBtn?.addEventListener("click", () => {
   isSecretVisible = !isSecretVisible;
   sharedSecretInput.type = isSecretVisible ? "text" : "password";
   toggleSecretBtn.textContent = isSecretVisible ? "🔒" : "👁";
+});
+
+let isTokenVisible = false;
+toggleTokenBtn?.addEventListener("click", () => {
+  isTokenVisible = !isTokenVisible;
+  githubTokenInput.type = isTokenVisible ? "text" : "password";
+  toggleTokenBtn.textContent = isTokenVisible ? "🔒" : "👁";
 });
 
 function showToast(message, type = "success") {
@@ -85,28 +103,92 @@ function showToast(message, type = "success") {
 
 async function loadSettings() {
   const stored = await chrome.storage.local.get([
+    STORAGE_KEYS.SYNC_MODE,
+    STORAGE_KEYS.GITHUB_TOKEN,
+    STORAGE_KEYS.GITHUB_OWNER,
+    STORAGE_KEYS.GITHUB_REPO,
+    STORAGE_KEYS.GITHUB_BRANCH,
+    STORAGE_KEYS.UPDATE_EXISTING,
     STORAGE_KEYS.SERVER_URL,
     STORAGE_KEYS.SHARED_SECRET,
   ]);
 
-  serverUrlInput.value = stored[STORAGE_KEYS.SERVER_URL] || DEFAULT_CONFIG.SERVER_URL;
-  sharedSecretInput.value = stored[STORAGE_KEYS.SHARED_SECRET] || DEFAULT_CONFIG.SHARED_SECRET;
+  if (syncModeSelect)
+    syncModeSelect.value = stored[STORAGE_KEYS.SYNC_MODE] || DEFAULT_CONFIG.SYNC_MODE;
+  if (githubTokenInput) githubTokenInput.value = stored[STORAGE_KEYS.GITHUB_TOKEN] || "";
+  if (githubOwnerInput) githubOwnerInput.value = stored[STORAGE_KEYS.GITHUB_OWNER] || "";
+  if (githubRepoInput) githubRepoInput.value = stored[STORAGE_KEYS.GITHUB_REPO] || "";
+  if (githubBranchInput)
+    githubBranchInput.value = stored[STORAGE_KEYS.GITHUB_BRANCH] || DEFAULT_CONFIG.GITHUB_BRANCH;
+  if (updateExistingCheckbox)
+    updateExistingCheckbox.checked = Boolean(stored[STORAGE_KEYS.UPDATE_EXISTING]);
+
+  if (serverUrlInput)
+    serverUrlInput.value = stored[STORAGE_KEYS.SERVER_URL] || DEFAULT_CONFIG.SERVER_URL;
+  if (sharedSecretInput)
+    sharedSecretInput.value = stored[STORAGE_KEYS.SHARED_SECRET] || DEFAULT_CONFIG.SHARED_SECRET;
 }
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  const syncMode = syncModeSelect ? syncModeSelect.value : "auto";
+  const githubToken = githubTokenInput ? githubTokenInput.value.trim() : "";
+  const githubOwner = githubOwnerInput ? githubOwnerInput.value.trim() : "";
+  const githubRepo = githubRepoInput ? githubRepoInput.value.trim() : "";
+  const githubBranch = githubBranchInput ? githubBranchInput.value.trim() : "main";
+  const updateExisting = updateExistingCheckbox ? updateExistingCheckbox.checked : false;
+
   const url = serverUrlInput.value.trim().replace(/\/+$/, "");
   const secret = sharedSecretInput.value.trim();
 
   await chrome.storage.local.set({
+    [STORAGE_KEYS.SYNC_MODE]: syncMode,
+    [STORAGE_KEYS.GITHUB_TOKEN]: githubToken,
+    [STORAGE_KEYS.GITHUB_OWNER]: githubOwner,
+    [STORAGE_KEYS.GITHUB_REPO]: githubRepo,
+    [STORAGE_KEYS.GITHUB_BRANCH]: githubBranch,
+    [STORAGE_KEYS.UPDATE_EXISTING]: updateExisting,
     [STORAGE_KEYS.SERVER_URL]: url,
     [STORAGE_KEYS.SHARED_SECRET]: secret,
   });
 
-  showToast("Settings saved successfully!");
+  showToast("All settings saved successfully!");
 });
 
-testBtn.addEventListener("click", async () => {
+// Test Direct GitHub Connection
+testGithubBtn?.addEventListener("click", async () => {
+  const token = githubTokenInput.value.trim();
+  const owner = githubOwnerInput.value.trim();
+  const repo = githubRepoInput.value.trim();
+
+  if (!token || !owner || !repo) {
+    showToast("Please enter token, owner, and repository name first", "error");
+    return;
+  }
+
+  githubTestBadge.classList.remove("hidden");
+  githubTestBadge.className = "badge";
+  githubTestBadge.textContent = "Checking GitHub...";
+
+  try {
+    const res = await verifyDirectGithubAccess({ token, owner, repo });
+    if (res.canPush) {
+      githubTestBadge.className = "badge success";
+      githubTestBadge.textContent = `${res.repo} (Push OK)`;
+    } else {
+      githubTestBadge.className = "badge warning";
+      githubTestBadge.textContent = `${res.repo} (No Push Access)`;
+    }
+  } catch (err) {
+    githubTestBadge.className = "badge danger";
+    githubTestBadge.textContent = `Error: ${err.message}`;
+    githubTestBadge.title = err.message;
+  }
+});
+
+// Test Local Companion Server
+testBtn?.addEventListener("click", async () => {
   const url = serverUrlInput.value.trim().replace(/\/+$/, "");
   const secret = sharedSecretInput.value.trim();
 

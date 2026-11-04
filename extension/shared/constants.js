@@ -9,6 +9,8 @@ export const MESSAGE_TYPES = {
 export const DEFAULT_CONFIG = {
   SERVER_URL: "http://127.0.0.1:4310",
   SHARED_SECRET: "dev-secret-change-me",
+  SYNC_MODE: "auto", // "auto" | "direct" | "local"
+  GITHUB_BRANCH: "main",
 };
 
 export const STORAGE_KEYS = {
@@ -16,6 +18,12 @@ export const STORAGE_KEYS = {
   SHARED_SECRET: "aps_shared_secret",
   PAUSED: "aps_paused",
   LAST_SYNCS: "aps_last_syncs",
+  SYNC_MODE: "aps_sync_mode",
+  GITHUB_TOKEN: "aps_github_token",
+  GITHUB_OWNER: "aps_github_owner",
+  GITHUB_REPO: "aps_github_repo",
+  GITHUB_BRANCH: "aps_github_branch",
+  UPDATE_EXISTING: "aps_update_existing",
 };
 
 export const BADGE_COLORS = {

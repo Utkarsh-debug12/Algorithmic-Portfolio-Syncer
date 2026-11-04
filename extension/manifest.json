@@ -13,6 +13,7 @@
   "host_permissions": [
     "http://127.0.0.1:4310/*",
     "http://localhost:4310/*",
+    "https://api.github.com/*",
     "https://leetcode.com/*",
     "https://*.leetcode.com/*",
     "https://codeforces.com/*",

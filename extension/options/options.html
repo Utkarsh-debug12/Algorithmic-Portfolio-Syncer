@@ -24,59 +24,157 @@
             🌓
           </button>
         </div>
-        <h1 class="header-title">SETTINGS & DIAGNOSTICS</h1>
-        <p class="subtitle">CONFIGURE CONNECTION TO YOUR LOCAL SYNC SERVER</p>
+        <h1 class="header-title">SETTINGS & CONFIGURATION</h1>
+        <p class="subtitle">CHOOSE DIRECT GITHUB SYNC OR LOCAL COMPANION MODE</p>
       </header>
 
       <main class="arcade-card">
         <form id="settings-form">
+          <!-- Sync Mode Selector -->
           <div class="form-group">
-            <label for="server-url">LOCAL SERVER URL</label>
-            <input
-              type="url"
-              id="server-url"
-              name="serverUrl"
-              placeholder="http://127.0.0.1:4310"
-              required
-            />
-            <span class="help-text">MUST BE A LOOPBACK URL (127.0.0.1 OR LOCALHOST)</span>
+            <label for="sync-mode">SYNC MODE</label>
+            <select id="sync-mode" name="syncMode" class="arcade-select">
+              <option value="auto">
+                ⚡ AUTO (USES LOCAL COMPANION IF RUNNING, ELSE DIRECT GITHUB)
+              </option>
+              <option value="direct">🌐 DIRECT GITHUB SYNC (ZERO TERMINAL SETUP)</option>
+              <option value="local">💻 LOCAL COMPANION ONLY (ADVANCED FORMATTING & AI)</option>
+            </select>
           </div>
 
-          <div class="form-group">
-            <label for="shared-secret">SHARED SECRET (X-APS-SECRET)</label>
-            <div class="password-wrapper">
+          <!-- Section: Direct GitHub Settings -->
+          <div id="direct-github-section" class="settings-section">
+            <div class="section-badge-header">
+              <span class="badge-tag tag-blue">DIRECT GITHUB SETTINGS</span>
+            </div>
+
+            <div class="form-group">
+              <label for="github-token">GITHUB PERSONAL ACCESS TOKEN (PAT)</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="github-token"
+                  name="githubToken"
+                  placeholder="ghp_... or github_pat_..."
+                />
+                <button
+                  type="button"
+                  id="toggle-token"
+                  class="icon-toggle"
+                  aria-label="Toggle token visibility"
+                >
+                  👁
+                </button>
+              </div>
+              <span class="help-text">TOKEN WITH 'REPO' (CLASSIC) OR 'CONTENTS: READ & WRITE'</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="github-owner">GITHUB USERNAME / OWNER</label>
+                <input
+                  type="text"
+                  id="github-owner"
+                  name="githubOwner"
+                  placeholder="e.g. Utkarsh-debug12"
+                />
+              </div>
+              <div class="form-group">
+                <label for="github-repo">REPOSITORY NAME</label>
+                <input
+                  type="text"
+                  id="github-repo"
+                  name="githubRepo"
+                  placeholder="e.g. Leetcode_solution"
+                />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="github-branch">BRANCH</label>
+                <input
+                  type="text"
+                  id="github-branch"
+                  name="githubBranch"
+                  placeholder="main"
+                  value="main"
+                />
+              </div>
+              <div class="form-group check-group">
+                <label class="checkbox-label" for="update-existing">
+                  <input type="checkbox" id="update-existing" name="updateExisting" />
+                  <span>OVERWRITE EXISTING</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="test-action-row">
+              <button type="button" id="test-github-btn" class="arcade-btn btn-blue sm">
+                TEST GITHUB ACCESS
+              </button>
+              <span id="github-test-badge" class="badge hidden"></span>
+            </div>
+          </div>
+
+          <!-- Section: Local Companion Server Settings -->
+          <div id="local-server-section" class="settings-section">
+            <div class="section-badge-header">
+              <span class="badge-tag tag-yellow">LOCAL COMPANION SERVER (PRO)</span>
+            </div>
+
+            <div class="form-group">
+              <label for="server-url">LOCAL SERVER URL</label>
               <input
-                type="password"
-                id="shared-secret"
-                name="sharedSecret"
-                placeholder="Enter SERVER_SHARED_SECRET from .env"
-                required
+                type="url"
+                id="server-url"
+                name="serverUrl"
+                placeholder="http://127.0.0.1:4310"
               />
-              <button
-                type="button"
-                id="toggle-secret"
-                class="icon-toggle"
-                aria-label="Toggle secret visibility"
+              <span class="help-text">URL OF YOUR RUNNING COMPANION SERVICE</span>
+            </div>
+
+            <div class="form-group">
+              <label for="shared-secret">SHARED SECRET (X-APS-SECRET)</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="shared-secret"
+                  name="sharedSecret"
+                  placeholder="Enter SERVER_SHARED_SECRET from .env"
+                />
+                <button
+                  type="button"
+                  id="toggle-secret"
+                  class="icon-toggle"
+                  aria-label="Toggle secret visibility"
+                >
+                  👁
+                </button>
+              </div>
+              <span class="help-text"
+                >MATCHES <code>SERVER_SHARED_SECRET</code> IN YOUR ROOT <code>.env</code> FILE</span
               >
-                👁
+            </div>
+
+            <div class="test-action-row">
+              <button type="button" id="test-btn" class="arcade-btn btn-yellow sm">
+                TEST SERVER & TOOLS
               </button>
             </div>
-            <span class="help-text"
-              >MATCHES <code>SERVER_SHARED_SECRET</code> IN YOUR ROOT <code>.env</code> FILE</span
-            >
           </div>
 
           <div class="button-row">
-            <button type="submit" id="save-btn" class="arcade-btn btn-green">SAVE SETTINGS</button>
-            <button type="button" id="test-btn" class="arcade-btn btn-yellow">
-              TEST CONNECTION
+            <button type="submit" id="save-btn" class="arcade-btn btn-green">
+              SAVE ALL SETTINGS
             </button>
           </div>
         </form>
 
+        <!-- Test Results Grid for Local Server -->
         <div id="test-results" class="test-results hidden">
           <div class="results-header">
-            <span class="results-title">CONNECTION DIAGNOSTICS</span>
+            <span class="results-title">LOCAL SERVER DIAGNOSTICS</span>
           </div>
           <div class="results-grid">
             <div class="result-row">
@@ -107,8 +205,9 @@
 
       <footer class="footer-memo">
         <p>
-          🔒 <strong>PRIVACY NOTE:</strong> ALL SUBMISSIONS ARE DELIVERED DIRECTLY TO YOUR LOCAL
-          MACHINE (127.0.0.1). NO CREDENTIALS OR CODE ARE TRANSMITTED TO THIRD-PARTY TRACKERS.
+          🔒 <strong>PRIVACY NOTE:</strong> IN DIRECT MODE, COMMITS ARE TRANSMITTED DIRECTLY FROM
+          YOUR BROWSER TO GITHUB OVER HTTPS. IN COMPANION MODE, REQUESTS STAY ON LOCALHOST
+          (127.0.0.1). ZERO TRACKING TELEMETRY.
         </p>
       </footer>
     </div>
