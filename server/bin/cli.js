@@ -6,7 +6,7 @@ import os from "node:os";
 import crypto from "node:crypto";
 import readline from "node:readline";
 
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 const APS_DIR = path.join(os.homedir(), ".aps");
 const GLOBAL_ENV_PATH = path.join(APS_DIR, ".env");
 const GLOBAL_DB_PATH = path.join(APS_DIR, "aps.sqlite");
