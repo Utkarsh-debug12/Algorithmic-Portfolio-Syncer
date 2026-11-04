@@ -3,14 +3,26 @@ import { AppError } from "../utils/errors.js";
 
 export function corsMiddleware(req, res, next) {
   const origin = req.headers.origin;
-  const allowedOrigin = `chrome-extension://${config.EXTENSION_ID}`;
 
   if (!origin) {
     // Non-browser requests (e.g., curl, internal tests) do not send Origin
     return next();
   }
 
-  if (origin !== allowedOrigin) {
+  const isExtensionOrigin =
+    origin.startsWith("chrome-extension://") || origin.startsWith("moz-extension://");
+
+  const isSpecificIdConfigured =
+    config.NODE_ENV === "production" &&
+    config.EXTENSION_ID &&
+    config.EXTENSION_ID !== "*" &&
+    config.EXTENSION_ID !== "abcdefghijklmnopabcdefghijklmnop";
+
+  const isAllowedOrigin = isSpecificIdConfigured
+    ? origin === `chrome-extension://${config.EXTENSION_ID}`
+    : isExtensionOrigin;
+
+  if (!isAllowedOrigin) {
     return next(new AppError("FORBIDDEN", 403, `Origin ${origin} is not allowed`));
   }
 
