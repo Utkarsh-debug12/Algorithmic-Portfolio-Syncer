@@ -11,7 +11,15 @@ export function getDb(dbPath = config.DB_PATH) {
   }
 
   if (dbPath !== ":memory:") {
-    const resolvedPath = path.isAbsolute(dbPath) ? dbPath : path.resolve(process.cwd(), dbPath);
+    const repoRoot = path.resolve(import.meta.dirname, "../../../");
+    let resolvedPath;
+    if (path.isAbsolute(dbPath)) {
+      resolvedPath = dbPath;
+    } else if (process.cwd().endsWith("/server") || process.cwd().endsWith("\\server")) {
+      resolvedPath = path.resolve(repoRoot, dbPath);
+    } else {
+      resolvedPath = path.resolve(process.cwd(), dbPath);
+    }
     const dir = path.dirname(resolvedPath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });

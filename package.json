@@ -9,6 +9,7 @@
     "verify:github": "npm run verify:github --prefix server",
     "migrate": "npm run migrate --prefix server",
     "backfill": "npm run backfill --prefix server",
+    "package:extension": "node server/scripts/package-extension.js",
     "test": "npm run test:server && npm run analyzer:test",
     "test:server": "npm test --prefix server",
     "analyzer:test": "analyzer/.venv/bin/python -m pytest analyzer/tests -q",
