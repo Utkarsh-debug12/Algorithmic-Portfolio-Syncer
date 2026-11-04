@@ -15,14 +15,25 @@
             <img src="../icons/icon-32.png" alt="Logo" class="brand-icon" />
             <span class="brand-text">SYNC<span class="brand-accent">NOW*</span></span>
           </div>
-          <button
-            id="theme-btn"
-            class="arcade-btn-sm"
-            title="Toggle Dark/Light Mode"
-            aria-label="Toggle theme"
-          >
-            🌓
-          </button>
+          <div class="header-actions">
+            <button
+              type="button"
+              id="pat-info-top-btn"
+              class="arcade-btn-sm btn-info-blue"
+              title="How to get GitHub PAT (Step-by-Step)"
+              aria-label="PAT Guide"
+            >
+              ℹ️
+            </button>
+            <button
+              id="theme-btn"
+              class="arcade-btn-sm"
+              title="Toggle Dark/Light Mode"
+              aria-label="Toggle theme"
+            >
+              🌓
+            </button>
+          </div>
         </div>
         <h1 class="header-title">SETTINGS & CONFIGURATION</h1>
         <p class="subtitle">CHOOSE DIRECT GITHUB SYNC OR LOCAL COMPANION MODE</p>
@@ -49,7 +60,17 @@
             </div>
 
             <div class="form-group">
-              <label for="github-token">GITHUB PERSONAL ACCESS TOKEN (PAT)</label>
+              <div class="label-header">
+                <label for="github-token">GITHUB PERSONAL ACCESS TOKEN (PAT)</label>
+                <button
+                  type="button"
+                  id="pat-info-btn"
+                  class="arcade-info-pill"
+                  title="How to generate a GitHub Personal Access Token"
+                >
+                  <span class="info-icon">ℹ️</span> HOW TO GET A PAT?
+                </button>
+              </div>
               <div class="password-wrapper">
                 <input
                   type="password"
@@ -210,6 +231,145 @@
           (127.0.0.1). ZERO TRACKING TELEMETRY.
         </p>
       </footer>
+    </div>
+
+    <!-- Modal Dialog for GitHub PAT Instructions -->
+    <div
+      id="pat-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon">🔑</span>
+            <h2 id="modal-title" class="modal-title">HOW TO GET A GITHUB PAT</h2>
+          </div>
+          <button
+            type="button"
+            id="close-modal-btn"
+            class="modal-close-btn"
+            aria-label="Close modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-lead">
+            A <strong>Personal Access Token (PAT)</strong> allows the extension to push your solved
+            problems and documentation directly to your GitHub repository.
+          </div>
+
+          <!-- Quick 1-Click Launch Button -->
+          <a
+            href="https://github.com/settings/tokens/new?scopes=repo&description=Portfolio%20Syncer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arcade-btn btn-green quick-launch-btn"
+          >
+            🚀 AUTO-GENERATE TOKEN ON GITHUB ↗
+          </a>
+          <p class="quick-launch-hint">
+            (Opens GitHub with <code>repo</code> scope and <code>Portfolio Syncer</code> note
+            pre-filled!)
+          </p>
+
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-badge">STEP 1</div>
+              <div class="step-content">
+                <strong>Log in & Open Developer Settings</strong>
+                <p>
+                  Go to <a href="https://github.com" target="_blank" rel="noopener">GitHub.com</a>,
+                  click your profile icon (top right) → <strong>Settings</strong> → scroll the left
+                  sidebar down to <strong>Developer settings</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">STEP 2</div>
+              <div class="step-content">
+                <strong>Go to Tokens (classic)</strong>
+                <p>
+                  In the left sidebar, click <strong>Personal access tokens</strong> → select
+                  <strong>Tokens (classic)</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">STEP 3</div>
+              <div class="step-content">
+                <strong>Generate New Token</strong>
+                <p>
+                  Click the <strong>Generate new token</strong> button → select
+                  <strong>Generate new token (classic)</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">STEP 4</div>
+              <div class="step-content">
+                <strong>Set Note & Expiration</strong>
+                <p>
+                  Enter <code>Portfolio Syncer</code> as the <strong>Note</strong>. Set
+                  <strong>Expiration</strong> to <code>90 days</code> (or
+                  <code>No expiration</code> for personal use).
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card highlight">
+              <div class="step-badge badge-green">STEP 5</div>
+              <div class="step-content">
+                <strong>Check 'repo' Permission (Required)</strong>
+                <p>
+                  Check the <strong><code>repo</code></strong> scope (Full control of private
+                  repositories). This gives write access to commit files and READMEs.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">STEP 6</div>
+              <div class="step-content">
+                <strong>Generate & Copy Token</strong>
+                <p>
+                  Scroll to bottom and click <strong>Generate token</strong>. Copy your new token
+                  (starts with <code>ghp_...</code>). <em>GitHub only shows it once!</em>
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">STEP 7</div>
+              <div class="step-content">
+                <strong>Paste & Test Access</strong>
+                <p>
+                  Paste the token into the <strong>GITHUB PERSONAL ACCESS TOKEN</strong> field and
+                  click <strong>TEST GITHUB ACCESS</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-note">
+            💡 <strong>Fine-Grained Tokens Alternative:</strong> If using Fine-Grained tokens,
+            select your target repository under <strong>Repository access</strong>, then set
+            <strong>Permissions → Repository permissions → Contents</strong> to
+            <strong>Read and write</strong>.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-got-it-btn" class="arcade-btn btn-blue">GOT IT!</button>
+        </div>
+      </div>
     </div>
 
     <script type="module" src="options.js"></script>

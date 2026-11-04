@@ -17,6 +17,14 @@
         </div>
         <div class="top-actions">
           <button
+            id="pat-info-popup-btn"
+            class="arcade-btn-sm btn-info-blue"
+            title="How to get GitHub PAT (Step-by-Step)"
+            aria-label="PAT Guide"
+          >
+            ℹ️
+          </button>
+          <button
             id="theme-btn"
             class="arcade-btn-sm"
             title="Toggle Dark/Light Mode"
@@ -90,6 +98,112 @@
       <footer class="footer-bar">
         <span>TOTAL CHECKERS: 127.0.0.1:4310</span>
       </footer>
+    </div>
+
+    <!-- Modal Dialog for GitHub PAT Instructions -->
+    <div
+      id="pat-modal"
+      class="modal-backdrop hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-icon">🔑</span>
+            <h2 id="modal-title" class="modal-title">GITHUB PAT GUIDE</h2>
+          </div>
+          <button
+            type="button"
+            id="close-modal-btn"
+            class="modal-close-btn"
+            aria-label="Close modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-lead">
+            A <strong>Personal Access Token (PAT)</strong> lets the extension push your solved
+            problems directly to your GitHub repo.
+          </div>
+
+          <!-- Quick 1-Click Launch Button -->
+          <a
+            href="https://github.com/settings/tokens/new?scopes=repo&description=Portfolio%20Syncer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arcade-btn btn-green quick-launch-btn"
+          >
+            🚀 AUTO-GENERATE TOKEN ↗
+          </a>
+          <p class="quick-launch-hint">(Pre-configures <code>repo</code> scope & description!)</p>
+
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-badge">1</div>
+              <div class="step-content">
+                <strong>Log into GitHub.com</strong>
+                <p>
+                  Profile avatar → <strong>Settings</strong> →
+                  <strong>Developer settings</strong> (at bottom left).
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">2</div>
+              <div class="step-content">
+                <strong>Select Tokens (classic)</strong>
+                <p>
+                  Click <strong>Personal access tokens</strong> → <strong>Tokens (classic)</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">3</div>
+              <div class="step-content">
+                <strong>Generate Token</strong>
+                <p>
+                  Click <strong>Generate new token (classic)</strong>. Note:
+                  <code>Portfolio Syncer</code>.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card highlight">
+              <div class="step-badge badge-green">4</div>
+              <div class="step-content">
+                <strong>Check 'repo' Scope</strong>
+                <p>
+                  Check the <strong><code>repo</code></strong> box to enable pushing code & READMEs.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">5</div>
+              <div class="step-content">
+                <strong>Copy Token & Paste</strong>
+                <p>
+                  Click <strong>Generate token</strong> at bottom. Copy <code>ghp_...</code> and
+                  paste into Settings!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="modal-settings-btn" class="arcade-btn btn-yellow">
+            OPEN SETTINGS ⚙️
+          </button>
+          <button type="button" id="modal-got-it-btn" class="arcade-btn btn-blue">GOT IT!</button>
+        </div>
+      </div>
     </div>
 
     <!-- Hidden elements for backward compatibility with JS selectors -->

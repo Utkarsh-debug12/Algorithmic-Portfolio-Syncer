@@ -24,6 +24,43 @@ const statQueue = document.getElementById("stat-queue");
 const syncCountBadge = document.getElementById("sync-count");
 
 const themeBtn = document.getElementById("theme-btn");
+const patInfoPopupBtn = document.getElementById("pat-info-popup-btn");
+const patModal = document.getElementById("pat-modal");
+const closeModalBtn = document.getElementById("close-modal-btn");
+const modalGotItBtn = document.getElementById("modal-got-it-btn");
+const modalSettingsBtn = document.getElementById("modal-settings-btn");
+
+function openPatModal() {
+  if (patModal) {
+    patModal.classList.remove("hidden");
+  }
+}
+
+function closePatModal() {
+  if (patModal) {
+    patModal.classList.add("hidden");
+  }
+}
+
+patInfoPopupBtn?.addEventListener("click", openPatModal);
+closeModalBtn?.addEventListener("click", closePatModal);
+modalGotItBtn?.addEventListener("click", closePatModal);
+modalSettingsBtn?.addEventListener("click", () => {
+  closePatModal();
+  openOptions();
+});
+
+patModal?.addEventListener("click", (e) => {
+  if (e.target === patModal) {
+    closePatModal();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && patModal && !patModal.classList.contains("hidden")) {
+    closePatModal();
+  }
+});
 
 // Fallback compatibility elements
 const statusIndicator = document.getElementById("status-indicator");
