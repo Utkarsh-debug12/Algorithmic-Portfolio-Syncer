@@ -1,11 +1,42 @@
 :root {
+  color-scheme: light dark;
   --font-arcade: ui-monospace, "SF Mono", "Courier New", Courier, monospace;
-  --bg-grid: #f8f8fa;
-  --grid-line: #e2e4e9;
-  --black: #000000;
-  --card-bg: #ffffff;
-  --card-yellow: #fffde7;
-  --card-blue: #dbeafe;
+
+  /* Grid & Background */
+  --bg-grid-light: #f8f8fa;
+  --bg-grid-dark: #101016;
+  --bg-grid: light-dark(var(--bg-grid-light), var(--bg-grid-dark));
+
+  --grid-line-light: #e2e4e9;
+  --grid-line-dark: #20202e;
+  --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+
+  /* Cards */
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #1b1b26;
+  --card-bg: light-dark(var(--card-bg-light), var(--card-bg-dark));
+
+  --card-yellow-light: #fffde7;
+  --card-yellow-dark: #2a2512;
+  --card-yellow: light-dark(var(--card-yellow-light), var(--card-yellow-dark));
+
+  --card-blue-light: #dbeafe;
+  --card-blue-dark: #172554;
+  --card-blue: light-dark(var(--card-blue-light), var(--card-blue-dark));
+
+  /* Text */
+  --text-primary-light: #000000;
+  --text-primary-dark: #f8fafc;
+  --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
+  --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+
+  --border-color: #000000;
+  --shadow-color: #000000;
+
+  /* Buttons */
   --btn-green: #00b050;
   --btn-green-hover: #00c853;
   --btn-yellow: #fcd34d;
@@ -13,6 +44,14 @@
   --btn-red: #e60023;
   --btn-red-hover: #ff1a3c;
   --accent-orange: #ff9f1c;
+
+  /* Explicit override mappings via meta tag */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 }
 
 * {
@@ -28,7 +67,7 @@ body {
     linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
     linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
   background-size: 16px 16px;
-  color: var(--black);
+  color: var(--text-primary);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -48,16 +87,22 @@ body {
   text-align: center;
 }
 
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
 .brand-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   background: var(--card-bg);
-  border: 2.5px solid var(--black);
-  box-shadow: 3px 3px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 3px 3px 0px var(--shadow-color);
   border-radius: 8px;
   padding: 5px 12px;
-  margin-bottom: 12px;
 }
 
 .brand-icon {
@@ -70,23 +115,50 @@ body {
   font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.05em;
-  color: var(--black);
+  color: var(--text-primary);
 }
 
 .brand-accent {
   color: var(--btn-green);
 }
 
+.arcade-btn-sm {
+  background: var(--card-bg);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-color);
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+
+.arcade-btn-sm:hover {
+  background: light-dark(#f1f5f9, #262638);
+}
+
+.arcade-btn-sm:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0.5px 0.5px 0px var(--shadow-color);
+}
+
 .header-title {
   font-size: 18px;
   font-weight: 900;
   letter-spacing: 0.04em;
-  color: var(--black);
+  color: var(--text-primary);
   margin-bottom: 4px;
 }
 
 .subtitle {
-  color: #475569;
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -95,10 +167,10 @@ body {
 /* ──────────────── Main Arcade Card ──────────────── */
 .arcade-card {
   background-color: var(--card-bg);
-  border: 2.5px solid var(--black);
+  border: 2.5px solid var(--border-color);
   border-radius: 12px;
   padding: 24px;
-  box-shadow: 4px 4px 0px var(--black);
+  box-shadow: 4px 4px 0px var(--shadow-color);
 }
 
 .form-group {
@@ -111,19 +183,19 @@ label {
   font-weight: 900;
   letter-spacing: 0.04em;
   margin-bottom: 6px;
-  color: var(--black);
+  color: var(--text-primary);
 }
 
 input[type="url"],
 input[type="password"],
 input[type="text"] {
   width: 100%;
-  background-color: #ffffff;
-  border: 2px solid var(--black);
-  box-shadow: 2px 2px 0px var(--black);
+  background-color: var(--card-bg);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   border-radius: 6px;
   padding: 10px 12px;
-  color: var(--black);
+  color: var(--text-primary);
   font-size: 12px;
   font-weight: 700;
   transition:
@@ -134,7 +206,7 @@ input[type="text"] {
 input:focus {
   outline: none;
   border-color: var(--btn-green);
-  box-shadow: 3px 3px 0px var(--black);
+  box-shadow: 3px 3px 0px var(--shadow-color);
 }
 
 .password-wrapper {
@@ -155,6 +227,7 @@ input:focus {
   cursor: pointer;
   font-size: 16px;
   opacity: 0.7;
+  color: var(--text-primary);
   transition: opacity 0.1s;
 }
 
@@ -167,17 +240,18 @@ input:focus {
   margin-top: 6px;
   font-size: 10px;
   font-weight: 700;
-  color: #475569;
+  color: var(--text-muted);
   letter-spacing: 0.02em;
 }
 
 code {
-  background-color: #f1f5f9;
-  border: 1px solid var(--black);
+  background-color: light-dark(#f1f5f9, #262638);
+  border: 1px solid var(--border-color);
   padding: 1px 4px;
   border-radius: 4px;
   font-size: 10px;
   font-weight: 800;
+  color: var(--text-primary);
 }
 
 /* ──────────────── Buttons ──────────────── */
@@ -190,8 +264,8 @@ code {
 .arcade-btn {
   flex: 1;
   padding: 11px 16px;
-  border: 2.5px solid var(--black);
-  box-shadow: 3.5px 3.5px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 3.5px 3.5px 0px var(--shadow-color);
   border-radius: 8px;
   font-size: 12px;
   font-weight: 900;
@@ -206,7 +280,7 @@ code {
 
 .arcade-btn:active {
   transform: translate(2px, 2px);
-  box-shadow: 1.5px 1.5px 0px var(--black);
+  box-shadow: 1.5px 1.5px 0px var(--shadow-color);
 }
 
 .btn-green {
@@ -220,7 +294,7 @@ code {
 
 .btn-yellow {
   background-color: var(--btn-yellow);
-  color: var(--black);
+  color: #000000;
 }
 
 .btn-yellow:hover {
@@ -231,8 +305,8 @@ code {
 .test-results {
   margin-top: 24px;
   background: var(--card-blue);
-  border: 2.5px solid var(--black);
-  box-shadow: 3px 3px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 3px 3px 0px var(--shadow-color);
   border-radius: 9px;
   padding: 14px;
 }
@@ -245,7 +319,7 @@ code {
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.05em;
-  color: var(--black);
+  color: light-dark(#000000, #bfdbfe);
 }
 
 .results-grid {
@@ -263,7 +337,7 @@ code {
 }
 
 .row-label {
-  color: #1e293b;
+  color: light-dark(#1e293b, #93c5fd);
 }
 
 .badge {
@@ -271,10 +345,10 @@ code {
   padding: 2px 7px;
   border-radius: 4px;
   font-weight: 900;
-  border: 1.5px solid var(--black);
-  box-shadow: 1px 1px 0px var(--black);
-  background: #ffffff;
-  color: var(--black);
+  border: 1.5px solid var(--border-color);
+  box-shadow: 1px 1px 0px var(--shadow-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
 }
 
 .badge.success {
@@ -289,7 +363,7 @@ code {
 
 .badge.warning {
   background: #f59e0b;
-  color: var(--black);
+  color: #000000;
 }
 
 /* ──────────────── Toast ──────────────── */
@@ -300,18 +374,18 @@ code {
   font-size: 11px;
   font-weight: 800;
   text-align: center;
-  border: 2px solid var(--black);
-  box-shadow: 2px 2px 0px var(--black);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
 }
 
 .toast.success {
-  background: #d1fae5;
-  color: #065f46;
+  background: light-dark(#d1fae5, #064e3b);
+  color: light-dark(#065f46, #6ee7b7);
 }
 
 .toast.error {
-  background: #fee2e2;
-  color: #991b1b;
+  background: light-dark(#fee2e2, #7f1d1d);
+  color: light-dark(#991b1b, #fca5a5);
 }
 
 .hidden {
@@ -322,12 +396,12 @@ code {
 .footer-memo {
   margin-top: 18px;
   background: var(--card-yellow);
-  border: 2px solid var(--black);
-  box-shadow: 2.5px 2.5px 0px var(--black);
+  border: 2px solid var(--border-color);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-color);
   border-radius: 8px;
   padding: 10px 14px;
   font-size: 10px;
   font-weight: 700;
-  color: #1e293b;
+  color: light-dark(#1e293b, #fef08a);
   line-height: 1.4;
 }

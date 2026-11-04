@@ -3,15 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const theme = localStorage.getItem("color-scheme");
+        if (theme) document.querySelector('meta[name="color-scheme"]').content = theme;
+      } catch {}
+    </script>
     <title>Algorithmic Portfolio Syncer - Settings</title>
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
     <div class="container">
       <header class="header">
-        <div class="brand-badge">
-          <img src="../icons/icon-32.png" alt="Logo" class="brand-icon" />
-          <span class="brand-text">SYNC<span class="brand-accent">NOW*</span></span>
+        <div class="header-top-row">
+          <div class="brand-badge">
+            <img src="../icons/icon-32.png" alt="Logo" class="brand-icon" />
+            <span class="brand-text">SYNC<span class="brand-accent">NOW*</span></span>
+          </div>
+          <button
+            id="theme-btn"
+            class="arcade-btn-sm"
+            title="Toggle Dark/Light Mode"
+            aria-label="Toggle theme"
+          >
+            🌓
+          </button>
         </div>
         <h1 class="header-title">SETTINGS & DIAGNOSTICS</h1>
         <p class="subtitle">CONFIGURE CONNECTION TO YOUR LOCAL SYNC SERVER</p>

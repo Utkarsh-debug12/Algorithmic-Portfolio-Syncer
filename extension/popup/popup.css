@@ -1,17 +1,74 @@
 :root {
+  color-scheme: light dark;
   --font-arcade: ui-monospace, "SF Mono", "Courier New", Courier, monospace;
-  --bg-grid: #f8f8fa;
-  --grid-line: #e2e4e9;
-  --black: #000000;
-  --card-bg: #ffffff;
-  --card-yellow: #fffde7;
-  --card-blue: #dbeafe;
+
+  /* Grid & Background */
+  --bg-grid-light: #f8f8fa;
+  --bg-grid-dark: #101016;
+  --bg-grid: light-dark(var(--bg-grid-light), var(--bg-grid-dark));
+
+  --grid-line-light: #e2e4e9;
+  --grid-line-dark: #20202e;
+  --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+
+  /* Cards */
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #1b1b26;
+  --card-bg: light-dark(var(--card-bg-light), var(--card-bg-dark));
+
+  --card-sub-bg-light: #f1f5f9;
+  --card-sub-bg-dark: #262638;
+  --card-sub-bg: light-dark(var(--card-sub-bg-light), var(--card-sub-bg-dark));
+
+  --card-yellow-light: #fffde7;
+  --card-yellow-dark: #2a2512;
+  --card-yellow: light-dark(var(--card-yellow-light), var(--card-yellow-dark));
+
+  --card-blue-light: #dbeafe;
+  --card-blue-dark: #172554;
+  --card-blue: light-dark(var(--card-blue-light), var(--card-blue-dark));
+
+  /* Text */
+  --text-primary-light: #000000;
+  --text-primary-dark: #f8fafc;
+  --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
+  --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+
+  --hero-text-light: #000000;
+  --hero-text-dark: #fef08a;
+  --hero-text: light-dark(var(--hero-text-light), var(--hero-text-dark));
+
+  --stats-text-light: #1e293b;
+  --stats-text-dark: #bfdbfe;
+  --stats-text: light-dark(var(--stats-text-light), var(--stats-text-dark));
+
+  /* Borders & Shadows */
+  --border-color-light: #000000;
+  --border-color-dark: #000000;
+  --border-color: light-dark(var(--border-color-light), var(--border-color-dark));
+
+  --shadow-color: #000000;
+
+  /* Buttons */
   --btn-green: #00b050;
   --btn-green-hover: #00c853;
   --btn-red: #e60023;
   --btn-red-hover: #ff1a3c;
+  --btn-yellow: #fcd34d;
+  --btn-yellow-hover: #fde047;
   --accent-orange: #ff9f1c;
   --accent-cyan: #00d2d3;
+
+  /* Explicit override mappings via meta tag */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 }
 
 * {
@@ -28,7 +85,7 @@ body {
     linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
     linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
   background-size: 16px 16px;
-  color: var(--black);
+  color: var(--text-primary);
   padding: 12px;
   font-size: 12px;
   line-height: 1.4;
@@ -51,8 +108,8 @@ body {
 
 .brand-badge {
   background: var(--card-bg);
-  border: 2.5px solid var(--black);
-  box-shadow: 3px 3px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 3px 3px 0px var(--shadow-color);
   border-radius: 8px;
   padding: 4px 10px;
   display: flex;
@@ -70,7 +127,7 @@ body {
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 0.05em;
-  color: var(--black);
+  color: var(--text-primary);
 }
 
 .brand-accent {
@@ -84,8 +141,8 @@ body {
 
 .arcade-btn-sm {
   background: var(--card-bg);
-  border: 2.5px solid var(--black);
-  box-shadow: 2.5px 2.5px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-color);
   border-radius: 8px;
   width: 32px;
   height: 32px;
@@ -93,27 +150,29 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 14px;
+  color: var(--text-primary);
   cursor: pointer;
   transition:
     transform 0.08s,
-    box-shadow 0.08s;
+    box-shadow 0.08s,
+    background-color 0.1s;
 }
 
 .arcade-btn-sm:hover {
-  background: #f1f5f9;
+  background: var(--card-sub-bg);
 }
 
 .arcade-btn-sm:active {
   transform: translate(2px, 2px);
-  box-shadow: 0.5px 0.5px 0px var(--black);
+  box-shadow: 0.5px 0.5px 0px var(--shadow-color);
 }
 
 /* ──────────────── Hero Card (Yellow banner with Red Bell) ──────────────── */
 .hero-card {
   position: relative;
   background: var(--card-yellow);
-  border: 2.5px solid var(--black);
-  box-shadow: 3.5px 3.5px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 3.5px 3.5px 0px var(--shadow-color);
   border-radius: 10px;
   padding: 14px 14px 12px 14px;
   margin-top: 4px;
@@ -127,9 +186,9 @@ body {
   color: #ffffff;
   width: 26px;
   height: 26px;
-  border: 2px solid var(--black);
+  border: 2px solid var(--border-color);
   border-radius: 6px;
-  box-shadow: 2px 2px 0px var(--black);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -140,7 +199,7 @@ body {
   font-size: 11px;
   font-weight: 800;
   line-height: 1.45;
-  color: var(--black);
+  color: var(--hero-text);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
@@ -155,8 +214,8 @@ body {
 .arcade-btn {
   width: 100%;
   padding: 10px 14px;
-  border: 2.5px solid var(--black);
-  box-shadow: 3.5px 3.5px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 3.5px 3.5px 0px var(--shadow-color);
   border-radius: 8px;
   font-size: 12px;
   font-weight: 900;
@@ -175,7 +234,7 @@ body {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none;
-  box-shadow: 3.5px 3.5px 0px var(--black);
+  box-shadow: 3.5px 3.5px 0px var(--shadow-color);
 }
 
 .btn-green {
@@ -188,7 +247,7 @@ body {
 
 .btn-green:active:not(:disabled) {
   transform: translate(2px, 2px);
-  box-shadow: 1.5px 1.5px 0px var(--black);
+  box-shadow: 1.5px 1.5px 0px var(--shadow-color);
 }
 
 .btn-red {
@@ -201,14 +260,14 @@ body {
 
 .btn-red:active:not(:disabled) {
   transform: translate(2px, 2px);
-  box-shadow: 1.5px 1.5px 0px var(--black);
+  box-shadow: 1.5px 1.5px 0px var(--shadow-color);
 }
 
 /* ──────────────── Stats Box (Sky-blue card) ──────────────── */
 .stats-card {
   background: var(--card-blue);
-  border: 2.5px solid var(--black);
-  box-shadow: 3.5px 3.5px 0px var(--black);
+  border: 2.5px solid var(--border-color);
+  box-shadow: 3.5px 3.5px 0px var(--shadow-color);
   border-radius: 10px;
   padding: 10px 12px;
   display: flex;
@@ -219,9 +278,9 @@ body {
 .stats-avatar-frame {
   width: 46px;
   height: 46px;
-  background: #ffffff;
-  border: 2px solid var(--black);
-  box-shadow: 2px 2px 0px var(--black);
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -243,7 +302,7 @@ body {
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.06em;
-  color: var(--black);
+  color: var(--stats-text);
   margin-bottom: 3px;
 }
 
@@ -256,24 +315,24 @@ body {
 }
 
 .stats-label {
-  color: #334155;
+  color: var(--text-muted);
 }
 
 .stats-value {
-  color: var(--black);
+  color: var(--text-primary);
   font-weight: 800;
 }
 
 .val-online {
-  color: #047857;
+  color: #10b981;
 }
 
 .val-offline {
-  color: #b91c1c;
+  color: #f87171;
 }
 
 .val-paused {
-  color: #b45309;
+  color: #fbbf24;
 }
 
 /* ──────────────── Recent Commits List ──────────────── */
@@ -293,17 +352,18 @@ body {
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.05em;
-  color: var(--black);
+  color: var(--text-primary);
 }
 
 .count-badge {
-  background: #ffffff;
-  border: 2px solid var(--black);
-  box-shadow: 2px 2px 0px var(--black);
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
   border-radius: 6px;
   padding: 1px 7px;
   font-size: 10px;
   font-weight: 800;
+  color: var(--text-primary);
 }
 
 .syncs-list {
@@ -313,6 +373,7 @@ body {
   max-height: 180px;
   overflow-y: auto;
   padding-right: 2px;
+  scrollbar-color: light-dark(#94a3b8, #475569) transparent;
 }
 
 /* Custom retro scrollbar */
@@ -320,19 +381,19 @@ body {
   width: 6px;
 }
 .syncs-list::-webkit-scrollbar-track {
-  background: #e2e4e9;
-  border: 1px solid var(--black);
+  background: var(--grid-line);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
 }
 .syncs-list::-webkit-scrollbar-thumb {
-  background: var(--black);
+  background: light-dark(#000000, #475569);
   border-radius: 4px;
 }
 
 .sync-item {
-  background: #ffffff;
-  border: 2px solid var(--black);
-  box-shadow: 2.5px 2.5px 0px var(--black);
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  box-shadow: 2.5px 2.5px 0px var(--shadow-color);
   border-radius: 8px;
   padding: 8px 10px;
   display: flex;
@@ -350,7 +411,7 @@ body {
 .item-title {
   font-weight: 800;
   font-size: 11px;
-  color: var(--black);
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -361,7 +422,7 @@ body {
   font-size: 9px;
   padding: 1px 6px;
   border-radius: 4px;
-  border: 1.5px solid var(--black);
+  border: 1.5px solid var(--border-color);
   text-transform: uppercase;
   font-weight: 900;
   letter-spacing: 0.03em;
@@ -376,13 +437,13 @@ body {
 .item-badge.queued,
 .item-badge.processing {
   background: #fcd34d;
-  color: var(--black);
+  color: #000000;
 }
 
 .item-badge.duplicate,
 .item-badge.skipped {
   background: #7dd3fc;
-  color: var(--black);
+  color: #000000;
 }
 
 .item-badge.failed,
@@ -415,31 +476,31 @@ body {
 }
 
 .tag {
-  background: #f1f5f9;
-  border: 1.5px solid var(--black);
+  background: var(--card-sub-bg);
+  border: 1.5px solid var(--border-color);
   border-radius: 4px;
   padding: 1px 5px;
   font-size: 9px;
   font-weight: 800;
-  color: var(--black);
+  color: var(--text-primary);
 }
 
 .item-link {
   font-weight: 900;
-  color: #0369a1;
+  color: light-dark(#0369a1, #38bdf8);
   text-decoration: underline;
   font-size: 10px;
 }
 
 .item-link:hover {
-  color: #0284c7;
+  color: light-dark(#0284c7, #7dd3fc);
 }
 
 .retry-btn {
   background: var(--btn-red);
   color: #ffffff;
-  border: 1.5px solid var(--black);
-  box-shadow: 1.5px 1.5px 0px var(--black);
+  border: 1.5px solid var(--border-color);
+  box-shadow: 1.5px 1.5px 0px var(--shadow-color);
   border-radius: 4px;
   padding: 2px 8px;
   font-size: 9px;
@@ -457,17 +518,17 @@ body {
 
 .retry-btn:active {
   transform: translate(1px, 1px);
-  box-shadow: 0.5px 0.5px 0px var(--black);
+  box-shadow: 0.5px 0.5px 0px var(--shadow-color);
 }
 
 .empty-state {
   text-align: center;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 700;
   padding: 24px 8px;
   font-size: 11px;
-  background: #ffffff;
-  border: 2px dashed #94a3b8;
+  background: var(--card-bg);
+  border: 2px dashed var(--text-muted);
   border-radius: 8px;
 }
 
@@ -477,6 +538,6 @@ body {
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #64748b;
+  color: var(--text-muted);
   padding-top: 2px;
 }

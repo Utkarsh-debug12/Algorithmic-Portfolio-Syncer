@@ -14,6 +14,49 @@ const resGithub = document.getElementById("res-github");
 const resClang = document.getElementById("res-clang");
 const resBlack = document.getElementById("res-black");
 
+const themeBtn = document.getElementById("theme-btn");
+
+function getEffectiveTheme() {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const current = meta?.content || "light dark";
+  if (current === "dark") return "dark";
+  if (current === "light") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function updateThemeButtonIcon() {
+  if (!themeBtn) return;
+  const isDark = getEffectiveTheme() === "dark";
+  themeBtn.textContent = isDark ? "☀️" : "🌙";
+  themeBtn.title = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+}
+
+themeBtn?.addEventListener("click", () => {
+  const current = getEffectiveTheme();
+  const next = current === "dark" ? "light" : "dark";
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.content = next;
+  try {
+    localStorage.setItem("color-scheme", next);
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+  try {
+    chrome.storage.local.set({ "color-scheme": next });
+  } catch {
+    // Ignore storage errors in restricted contexts
+  }
+  updateThemeButtonIcon();
+});
+
+updateThemeButtonIcon();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (!meta || meta.content === "light dark") {
+    updateThemeButtonIcon();
+  }
+});
+
 let isSecretVisible = false;
 
 toggleSecretBtn.addEventListener("click", () => {
